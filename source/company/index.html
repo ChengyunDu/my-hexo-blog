@@ -3,113 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>杜成云的个人网站</title>
+    <title>杜成云 | 官方网站</title>
     <style>
+        /* 腾讯风格核心：白底、蓝调、大留白 */
         :root {
-            --bg-color: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #3b82f6;
+            --primary-blue: #0052D9; /* 腾讯蓝 */
+            --text-main: #1A1A1A;
+            --text-muted: #666666;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+            background-color: var(--bg-white);
             color: var(--text-main);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
+        a { text-decoration: none; color: inherit; }
+        
+        /* 顶部导航栏 */
         nav {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 2rem 5%; position: absolute; width: 100%; top: 0; z-index: 10;
+            padding: 0 5%; height: 72px; background: rgba(255, 255, 255, 0.95);
+            position: fixed; width: 100%; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
-        .links a { color: var(--text-main); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
-        .links a:hover { color: var(--accent); }
+        .logo { font-size: 1.4rem; font-weight: 600; color: var(--primary-blue); }
+        .links a { margin-left: 2.5rem; font-size: 1rem; color: var(--text-main); transition: color 0.3s; }
+        .links a:hover { color: var(--primary-blue); }
+
+        /* 首屏 Banner */
         header {
-            height: 100vh; display: flex; flex-direction: column; justify-content: center;
-            padding: 0 5%; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            margin-top: 72px; height: 70vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(180deg, #F0F5FF 0%, #FFFFFF 100%);
+            padding: 0 5%;
         }
-        .greeting { color: var(--accent); font-weight: 600; margin-bottom: 1rem; letter-spacing: 2px; }
-        h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
-        h1 span { color: var(--text-muted); }
-        .intro { max-width: 600px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem; }
-        .btn {
-            display: inline-block; padding: 0.8rem 2rem; background-color: var(--accent);
-            color: #fff; text-decoration: none; border-radius: 5px; font-weight: 600;
-            transition: transform 0.2s, background 0.3s; width: fit-content;
+        header h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: 1px; }
+        header p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2.5rem; }
+        .btn-primary {
+            background-color: var(--primary-blue); color: #fff;
+            padding: 14px 36px; border-radius: 4px; font-size: 1.1rem;
+            transition: background 0.3s; font-weight: 500;
         }
-        .btn:hover { background-color: #2563eb; transform: translateY(-2px); }
-        section { padding: 6rem 5%; }
-        h2 { font-size: 2rem; margin-bottom: 3rem; display: flex; align-items: center; }
-        h2::after { content: ""; flex: 1; height: 1px; background: #334155; margin-left: 1.5rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .btn-primary:hover { background-color: #003C9D; }
+
+        /* 内容区块通用 */
+        section { padding: 100px 5%; }
+        .section-title { font-size: 2.2rem; font-weight: 600; text-align: center; margin-bottom: 3rem; }
+        
+        /* 业务/项目展示卡片（浅灰底） */
+        .bg-gray { background-color: var(--bg-light); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
         .card {
-            background: #1e293b; padding: 2rem; border-radius: 10px;
-            transition: transform 0.3s; border: 1px solid #334155;
+            background: var(--bg-white); padding: 3rem 2rem; border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03); text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
-        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .card h3 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-main); font-weight: 600; }
         .card p { color: var(--text-muted); font-size: 0.95rem; }
-        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #334155; }
+
+        /* 关于我 */
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; }
+
+        /* 页脚 */
+        footer { background-color: #1A1A1A; color: #999; text-align: center; padding: 3rem 5%; font-size: 0.9rem; }
+
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
+            header h1 { font-size: 2.5rem; }
             .links { display: none; }
-            header { padding-top: 20%; }
+            section { padding: 60px 5%; }
         }
     </style>
 </head>
 <body>
+
     <nav>
-        <div class="logo">杜成云.</div>
+        <div class="logo">杜成云</div>
         <div class="links">
-            <a href="#about">关于</a>
-            <a href="#projects">项目</a>
-            <a href="#contact">联系</a>
+            <a href="#services">核心业务</a>
+            <a href="#about">关于我们</a>
+            <a href="#contact">联系我们</a>
         </div>
     </nav>
 
     <header>
-        <div class="greeting">你好，我是</div>
-        <h1>杜成云。<br><span>独立开发者 / 创造者。</span></h1>
-        <p class="intro">
-            我热衷于用代码构建有趣且实用的产品。这是我个人的数字空间，在这里我会分享我的项目、思考以及我热爱的事物。
-        </p>
-        <a href="/my-hexo-blog/" class="btn">返回我的博客</a>
+        <h1>科技向善，连接未来</h1>
+        <p>专注提供高品质的互联网解决方案与数字化体验，用技术让生活更加美好。</p>
+        <!-- 可以换成你想引导的链接 -->
+        <a href="#services" class="btn-primary">了解详情</a>
     </header>
 
-    <section id="about">
-        <h2>关于我</h2>
-        <p class="intro" style="max-width: 800px;">
-            我是一名充满热情的技术爱好者，目前专注于 Web 开发和个人效率工具的研究。我相信技术能够改变生活，也喜欢将复杂的问题简单化。
-        </p>
-    </section>
-
-    <section id="projects" style="background-color: #0c1322;">
-        <h2>我的作品</h2>
+    <section id="services" class="bg-gray">
+        <h2 class="section-title">核心业务</h2>
         <div class="grid">
             <div class="card">
-                <h3>个人博客系统</h3>
-                <p>基于 Hexo 和 GitHub Actions 搭建的自动化博客，记录日常技术心得与生活随笔。</p>
+                <h3>Web 开发</h3>
+                <p>提供从企业官网到复杂 Web 应用的定制化开发服务，注重性能与用户体验。</p>
             </div>
             <div class="card">
-                <h3>项目作品二</h3>
-                <p>在这里写下你做过的一个项目、一个设计或者一次有意义的尝试。</p>
+                <h3>产品设计</h3>
+                <p>以用户为中心的界面与交互设计，打造清晰、直观、极具吸引力的数字产品。</p>
             </div>
             <div class="card">
-                <h3>项目作品三</h3>
-                <p>你也可以在这里放上你未来计划要做的事情，让这个网站成为你的起点。</p>
+                <h3>技术支持</h3>
+                <p>提供稳定可靠的后端架构搭建与日常运维支持，保障业务顺畅运行。</p>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <h2>保持联系</h2>
-        <p class="intro">如果你有有趣的想法，或者想要合作，欢迎随时给我发邮件。</p>
-        <a href="mailto:你的邮箱@example.com" class="btn">发送邮件</a>
+    <section id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <p>你好，我是杜成云。作为一名互联网从业者，我始终相信技术的力量。我致力于将复杂的需求转化为简洁优雅的解决方案，期望通过我的专业技能，为客户创造真正的价值。</p>
+        </div>
     </section>
 
-    <footer>
-        &copy; 2026 杜成云. All Rights Reserved.
+    <footer id="contact">
+        <p>&copy; 2026 杜成云. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem;">联系方式：your-email@example.com</p>
     </footer>
+
 </body>
 </html>
