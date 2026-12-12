@@ -1,39 +1,39 @@
-# Hexo Configuration
-## Docs: https://hexo.io/docs/configuration.html
-## Source: https://github.com/hexojs/hexo/
+#Hexo配置
+##文件：https://hexo.io/docs/configuration.html
+##来源：https://github.com/hexojs/hexo/
 
+#网站
 # Site
-title: 杜成云
-subtitle: '奶蛙'
-description: '属于奶家人的地方'
-keywords:
+title: 杜成云的博客
+subtitle: '记录技术与生活'
+description: '在这里分享我的代码与思考'
+keywords: 技术, 博客, 生活
 author: 杜成云
 language: zh-CN
-timezone: ''
+timezone: 'Asia/Shanghai'
+#URL
+##在此处设置您的网站url。例如，如果您使用GitHub页面，请将url设置为'https://username.github.io/project'
+网址：https://chengyundu.github.io/my-hexo-blog: https://chengyundu.github.io/my-hexo-blog
+root:/我的hexo博客/: /my-hexo-blog/
+永久链接：：年/：月/：日/：标题/: :year/:month/:day/:title/
+permalink_defaults：:
+pretty_urls：:
+trailing_index：true: true
+trailing_html:true: true
 
-# URL
-## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://chengyundu.github.io/my-hexo-blog
-root: /my-hexo-blog/
-permalink: :year/:month/:day/:title/
-permalink_defaults:
-pretty_urls:
-  trailing_index: true
-  trailing_html: true
+#目录
+source_dir:源: source
+public_dir：公共: public
+tag_dir:标签: tags
+archive_dir：存档: archives
+category_dir：类别: categories
+code_dir：下载/code: downloads/code
+i18n-dir:：lang: :lang
+skip_render：:
 
-# Directory
-source_dir: source
-public_dir: public
-tag_dir: tags
-archive_dir: archives
-category_dir: categories
-code_dir: downloads/code
-i18n_dir: :lang
-skip_render:
-
-# Writing
-new_post_name: :title.md # File name of new posts
-default_layout: post
+#写作
+new_post_name:：title.md#新帖子的文件名: :title.md # File name of new posts
+default_layout:帖子: post
 titlecase: false # Transform title into titlecase
 external_link:
   enable: true # Open external links in new tab
