@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杜成云的个人网站</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 2rem 5%; position: absolute; width: 100%; top: 0; z-index: 10;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+        .links a { color: var(--text-main); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
+        .links a:hover { color: var(--accent); }
+        header {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            padding: 0 5%; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .greeting { color: var(--accent); font-weight: 600; margin-bottom: 1rem; letter-spacing: 2px; }
+        h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
+        h1 span { color: var(--text-muted); }
+        .intro { max-width: 600px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem; }
+        .btn {
+            display: inline-block; padding: 0.8rem 2rem; background-color: var(--accent);
+            color: #fff; text-decoration: none; border-radius: 5px; font-weight: 600;
+            transition: transform 0.2s, background 0.3s; width: fit-content;
+        }
+        .btn:hover { background-color: #2563eb; transform: translateY(-2px); }
+        section { padding: 6rem 5%; }
+        h2 { font-size: 2rem; margin-bottom: 3rem; display: flex; align-items: center; }
+        h2::after { content: ""; flex: 1; height: 1px; background: #334155; margin-left: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: #1e293b; padding: 2rem; border-radius: 10px;
+            transition: transform 0.3s; border: 1px solid #334155;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #334155; }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .links { display: none; }
+            header { padding-top: 20%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">杜成云.</div>
+        <div class="links">
+            <a href="#about">关于</a>
+            <a href="#projects">项目</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="greeting">你好，我是</div>
+        <h1>杜成云。<br><span>独立开发者 / 创造者。</span></h1>
+        <p class="intro">
+            我热衷于用代码构建有趣且实用的产品。这是我个人的数字空间，在这里我会分享我的项目、思考以及我热爱的事物。
+        </p>
+        <a href="/my-hexo-blog/" class="btn">返回我的博客</a>
+    </header>
+
+    <section id="about">
+        <h2>关于我</h2>
+        <p class="intro" style="max-width: 800px;">
+            我是一名充满热情的技术爱好者，目前专注于 Web 开发和个人效率工具的研究。我相信技术能够改变生活，也喜欢将复杂的问题简单化。
+        </p>
+    </section>
+
+    <section id="projects" style="background-color: #0c1322;">
+        <h2>我的作品</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>个人博客系统</h3>
+                <p>基于 Hexo 和 GitHub Actions 搭建的自动化博客，记录日常技术心得与生活随笔。</p>
+            </div>
+            <div class="card">
+                <h3>项目作品二</h3>
+                <p>在这里写下你做过的一个项目、一个设计或者一次有意义的尝试。</p>
+            </div>
+            <div class="card">
+                <h3>项目作品三</h3>
+                <p>你也可以在这里放上你未来计划要做的事情，让这个网站成为你的起点。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>保持联系</h2>
+        <p class="intro">如果你有有趣的想法，或者想要合作，欢迎随时给我发邮件。</p>
+        <a href="mailto:你的邮箱@example.com" class="btn">发送邮件</a>
+    </section>
+
+    <footer>
+        &copy; 2026 杜成云. All Rights Reserved.
+    </footer>
+</body>
+</html>
